@@ -530,7 +530,14 @@
                 </label>
               </div>
               <div id="fgColorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <!-- 由 JavaScript 動態渲染 4 個高對比色 -->
+                <!-- 由 JavaScript 動態渲染文字／圖案色票 -->
+              </div>
+              <div class="mt-4 pt-3.5 border-t border-stone-100 flex items-center justify-between gap-3">
+                <span class="text-xs text-stone-600">自訂文字／圖案顏色</span>
+                <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white hover:border-stone-500 transition-colors cursor-pointer">
+                  <input id="customFgColorPicker" type="color" value="#FFFFFF" class="w-5 h-5 rounded" />
+                  <span id="customFgHexText" class="text-xs font-mono text-stone-700">#FFFFFF</span>
+                </label>
               </div>
             </div>
           </div>
@@ -634,9 +641,17 @@
 
     const FG_COLORS = [
       { name: '純白', hex: '#FFFFFF' },
-      { name: '曜石黑', hex: '#18181B' },
       { name: '奶油白', hex: '#F5F0E6' },
+      { name: '淺灰', hex: '#D1D5DB' },
+      { name: '曜石黑', hex: '#18181B' },
       { name: '復古金', hex: '#D4AF37' },
+      { name: '酒紅', hex: '#7F1D1D' },
+      { name: '桃紅', hex: '#FA6F7C' },
+      { name: '鮮橘', hex: '#EB4B11' },
+      { name: '萊姆奶霜', hex: '#DBF58A' },
+      { name: '泳池藍', hex: '#4BCCEE' },
+      { name: '晴空藍', hex: '#407ADD' },
+      { name: '薰衣草醬', hex: '#8F77EF' },
     ];
 
     // 純色塊 SVG icon 資料庫 (fill="currentColor")
@@ -1026,6 +1041,13 @@
             : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
         }`;
       });
+
+      const customFgPicker = document.getElementById('customFgColorPicker');
+      const customFgHexText = document.getElementById('customFgHexText');
+      if (customFgPicker && customFgHexText) {
+        customFgPicker.value = currentKey.fgColor;
+        customFgHexText.textContent = currentKey.fgColor.toUpperCase();
+      }
     }
 
     function buildIconGrids() {
@@ -1409,6 +1431,12 @@
       // 自訂純色 picker
       document.getElementById('customColorPicker').addEventListener('input', (e) => {
         updateKeyBgColor(e.target.value);
+      });
+
+      // 自訂文字／圖案顏色 picker
+      document.getElementById('customFgColorPicker').addEventListener('input', (e) => {
+        state.keys[state.selectedSlot].fgColor = e.target.value.toUpperCase();
+        renderAll();
       });
 
       // 自動對比色開關
